@@ -1,0 +1,38 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: MiningMachineNodeSystem
+    network: bsc
+    source:
+      address: "0xf080f93067F52843231B13fF5024D41767898Bc8"
+      abi: MiningMachineNodeSystem
+      startBlock: 58387237
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - DailyFuelDataUpdated
+        - MachineDestroyedRecorded
+        - MixRewardClaimed
+        - NodeCreated
+        - NodesAmountUpdated
+      abis:
+        - name: MiningMachineNodeSystem
+          file: ./abis/MiningMachineNodeSystem.json
+      eventHandlers:
+        - event: DailyFuelDataUpdated(indexed uint256,uint256,uint256,uint256)
+          handler: handleDailyFuelDataUpdated
+        - event: MachineDestroyedRecorded(indexed address,uint256,uint256)
+          handler: handleMachineDestroyedRecorded
+        - event: MixRewardClaimed(indexed address,uint256,indexed uint256)
+          handler: handleMixRewardClaimed
+        - event: NodeCreated(indexed address,uint256,uint256)
+          handler: handleNodeCreated
+        - event: NodesAmountUpdated(uint256,uint256)
+          handler: handleNodesAmountUpdated
+      file: ./src/mining-machine-node-system.ts

@@ -1,0 +1,49 @@
+type DailyFuelDataUpdated @entity(immutable: true) {
+  id: Bytes!
+  dayTimestamp: BigInt! # uint256
+  totalCount: BigInt! # uint256
+  totalFuelAmount: BigInt! # uint256
+  totalFuelValue: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type MachineDestroyedRecorded @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  machineId: BigInt! # uint256
+  newCount: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type MixRewardClaimed @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  mixAmount: BigInt! # uint256
+  dayTimestamp: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type NodeCreated @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  nodeId: BigInt! # uint256
+  machinesConsumed: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type NodesAmountUpdated @entity(immutable: true) {
+  id: Bytes!
+  oldValue: BigInt! # uint256
+  newValue: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
