@@ -5,34 +5,119 @@ schema:
   file: ./schema.graphql
 dataSources:
   - kind: ethereum
-    name: MiningMachineNodeSystem
+    name: MiningMachineNodeSystem_Old
     network: bsc
     source:
-      address: "0xf080f93067F52843231B13fF5024D41767898Bc8"
+      address: "0x065010AD76A285A0618fd45668c4973fEa363A14"
       abi: MiningMachineNodeSystem
-      startBlock: 58387237
+      startBlock: 72971581
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
       language: wasm/assemblyscript
       entities:
-        - DailyFuelDataUpdated
         - MachineDestroyedRecorded
         - MixRewardClaimed
         - NodeCreated
+        - MixBalanceChanged
+        - DailyFuelDataUpdated
         - NodesAmountUpdated
+        - PhoneBound
+        - PhoneUnbound
+        - UserAddressChanged
+        - UserPhoneChanged
       abis:
         - name: MiningMachineNodeSystem
           file: ./abis/MiningMachineNodeSystem.json
       eventHandlers:
-        - event: DailyFuelDataUpdated(indexed uint256,uint256,uint256,uint256)
-          handler: handleDailyFuelDataUpdated
         - event: MachineDestroyedRecorded(indexed address,uint256,uint256)
           handler: handleMachineDestroyedRecorded
         - event: MixRewardClaimed(indexed address,uint256,indexed uint256)
           handler: handleMixRewardClaimed
         - event: NodeCreated(indexed address,uint256,uint256)
           handler: handleNodeCreated
+        - event: MixBalanceChanged(indexed address,indexed address,uint256,string)
+          handler: handleMixBalanceChanged
+        - event: DailyFuelDataUpdated(indexed uint256,uint256,uint256,uint256)
+          handler: handleDailyFuelDataUpdated
         - event: NodesAmountUpdated(uint256,uint256)
           handler: handleNodesAmountUpdated
+        - event: PhoneBound(indexed address,string)
+          handler: handlePhoneBound
+        - event: PhoneUnbound(indexed address,string)
+          handler: handlePhoneUnbound
+        - event: UserAddressChanged(indexed address,string)
+          handler: handleUserAddressChanged
+        - event: UserPhoneChanged(indexed address,string,string)
+          handler: handleUserPhoneChanged
       file: ./src/mining-machine-node-system.ts
+  - kind: ethereum
+    name: MiningMachineNodeSystem
+    network: bsc
+    source:
+      address: "0xe04b049185bc002209aceedd51f8799a7b2dea54"
+      abi: MiningMachineNodeSystem
+      startBlock: 75420625
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - MachineDestroyedRecorded
+        - MixRewardClaimed
+        - NodeCreated
+        - MixBalanceChanged
+        - DailyFuelDataUpdated
+        - NodesAmountUpdated
+        - PhoneBound
+        - PhoneUnbound
+        - UserAddressChanged
+        - UserPhoneChanged
+      abis:
+        - name: MiningMachineNodeSystem
+          file: ./abis/MiningMachineNodeSystem.json
+      eventHandlers:
+        - event: MachineDestroyedRecorded(indexed address,uint256,uint256)
+          handler: handleMachineDestroyedRecorded
+        - event: MixRewardClaimed(indexed address,uint256,indexed uint256)
+          handler: handleMixRewardClaimed
+        - event: NodeCreated(indexed address,uint256,uint256)
+          handler: handleNodeCreated
+        - event: MixBalanceChanged(indexed address,indexed address,uint256,string)
+          handler: handleMixBalanceChanged
+        - event: DailyFuelDataUpdated(indexed uint256,uint256,uint256,uint256)
+          handler: handleDailyFuelDataUpdated
+        - event: NodesAmountUpdated(uint256,uint256)
+          handler: handleNodesAmountUpdated
+        - event: PhoneBound(indexed address,string)
+          handler: handlePhoneBound
+        - event: PhoneUnbound(indexed address,string)
+          handler: handlePhoneUnbound
+        - event: UserAddressChanged(indexed address,string)
+          handler: handleUserAddressChanged
+        - event: UserPhoneChanged(indexed address,string,string)
+          handler: handleUserPhoneChanged
+      file: ./src/mining-machine-node-system.ts
+  - kind: ethereum
+    name: StockSystemLogic
+    network: bsc
+    source:
+      address: "0x52c5b9c15bfba0ae92537dd1f6e7fd5e0ab57385"
+      abi: StockSystemLogic
+      startBlock: 75420625
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - DividendClaimed
+        - StockExchanged
+      abis:
+        - name: StockSystemLogic
+          file: ./abis/StockSystemLogic.json
+      eventHandlers:
+        - event: DividendClaimed(indexed address,uint256)
+          handler: handleDividendClaimed
+        - event: StockExchanged(indexed address,bool,uint256,uint256)
+          handler: handleStockExchanged
+      file: ./src/stock-system-logic.ts

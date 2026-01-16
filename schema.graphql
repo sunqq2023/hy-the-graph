@@ -1,14 +1,3 @@
-type DailyFuelDataUpdated @entity(immutable: true) {
-  id: Bytes!
-  dayTimestamp: BigInt! # uint256
-  totalCount: BigInt! # uint256
-  totalFuelAmount: BigInt! # uint256
-  totalFuelValue: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
 type MachineDestroyedRecorded @entity(immutable: true) {
   id: Bytes!
   user: Bytes! # address
@@ -39,10 +28,89 @@ type NodeCreated @entity(immutable: true) {
   transactionHash: Bytes!
 }
 
+type MixBalanceChanged @entity(immutable: true) {
+  id: Bytes!
+  from: Bytes! # address
+  to: Bytes! # address
+  amount: BigInt! # uint256
+  action: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type DailyFuelDataUpdated @entity(immutable: true) {
+  id: Bytes!
+  dayTimestamp: BigInt! # uint256
+  totalCount: BigInt! # uint256
+  totalFuelAmount: BigInt! # uint256
+  totalFuelValue: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
 type NodesAmountUpdated @entity(immutable: true) {
   id: Bytes!
   oldValue: BigInt! # uint256
   newValue: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type PhoneBound @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  phone: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type PhoneUnbound @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  phone: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type UserAddressChanged @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  phone: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type UserPhoneChanged @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  oldPhone: String! # string
+  newPhone: String! # string
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type DividendClaimed @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  amount: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type StockExchanged @entity(immutable: true) {
+  id: Bytes!
+  user: Bytes! # address
+  isMixToStock: Boolean! # bool
+  mixAmount: BigInt! # uint256
+  stockAmount: BigInt! # uint256
   blockNumber: BigInt!
   blockTimestamp: BigInt!
   transactionHash: Bytes!

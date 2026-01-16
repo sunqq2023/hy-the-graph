@@ -4,6 +4,7 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
+    "create": "graph create --node https://api.studio.thegraph.com/deploy/ hy-node-system",
     "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ hy-node-system",
     "create-local": "graph create --node http://localhost:8020/ hy-node-system",
     "remove-local": "graph remove --node http://localhost:8020/ hy-node-system",
@@ -14,5 +15,7 @@
     "@graphprotocol/graph-cli": "0.98.1",
     "@graphprotocol/graph-ts": "0.37.0"
   },
-  "devDependencies": { "matchstick-as": "0.6.0" }
+  "devDependencies": {
+    "matchstick-as": "0.6.0"
+  }
 }
